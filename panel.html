@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ta">
+<head><meta charset="utf-8"><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header><h1>Pesu<span>.</span></h1><button id="gear" title="Settings">⚙</button></header>
+
+<section id="settings" hidden>
+  <label>Gemini API key<input id="key" type="password" autocomplete="off" placeholder="aistudio.google.com-ல எடுங்க"></label>
+  <label>Model<input id="model"></label>
+  <label>என் words / பேர்கள்<input id="words" placeholder="Selva, Thiagarajar, internship"></label>
+  <button id="save" class="solid">Save</button>
+</section>
+
+<div class="seg" id="out">
+  <button data-v="English">English</button><button data-v="Tanglish">Tanglish</button><button data-v="Tamil">தமிழ்</button>
+</div>
+
+<div class="stage"><button id="mic" aria-label="Start speaking"><i></i><i></i><i></i>
+  <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1a7 7 0 0 0 6-6.9Z"/></svg>
+</button></div>
+<p id="status" role="status">Chat box-ல click பண்ணிட்டு, mic அழுத்துங்க</p>
+
+<textarea id="heard" rows="3" placeholder="நீங்க பேசுறது இங்க வரும் (type-ம் பண்ணலாம்)"></textarea>
+<div class="row">
+  <label>Tone<select id="tone"><option>Casual</option><option>Formal</option></select></label>
+</div>
+<div class="row">
+  <button id="go" class="solid">Type பண்ணு</button>
+  <button id="undo" class="ghost" disabled>Undo</button>
+</div>
+<p class="hint">Send நீங்க தான் அழுத்தணும்.</p>
+<script src="inject.js"></script><script src="panel.js"></script>
+</body></html>
