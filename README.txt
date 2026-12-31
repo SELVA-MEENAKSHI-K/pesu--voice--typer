@@ -1,17 +1,68 @@
-Pesu - Voice Typer
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7c5cff,100:ff4d8d&height=220&section=header&text=Pesu&fontSize=80&fontColor=ffffff&desc=Speak.%20It%20types%20for%20you.&descSize=22&descAlignY=65" width="100%" alt="Pesu: speak and it types">
+</p>
 
-Install
-1. Zip-ஐ extract பண்ணுங்க.
-2. Chrome-ல chrome://extensions open பண்ணி, "Developer mode" on பண்ணுங்க.
-3. "Load unpacked" > pesu folder select பண்ணுங்க.
-4. ஏற்கனவே open-ஆ இருக்கற tabs-ஐ reload பண்ணுங்க.
-5. Toolbar-ல Pesu icon அழுத்தினா side panel open ஆகும்.
+<p align="center">
+  <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Extension">
+  <img src="https://img.shields.io/badge/Gemini-API-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini API">
+  <img src="https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Tamil-Tanglish-ff4d8d?style=for-the-badge" alt="Tamil and Tanglish">
+</p>
 
-Setup
-- https://aistudio.google.com-ல free API key எடுத்து, ⚙ settings-ல போடுங்க.
-- முதல் தடவை mic அழுத்தும்போது permission tab வரும், Allow பண்ணுங்க.
+## 💡 Why Pesu?
+Many web apps, such as the LinkedIn post editor, have no built-in button to speak and type.
+Typing hundreds or thousands of words is tiring. With Pesu, you just speak, and it types for you.
 
-Note
-- Free tier-ல அனுப்புற text-ஐ Google அவங்க products improve பண்ண use பண்ணலாம். Password, OTP, personal விஷயங்கள் பேசாதீங்க.
-- உங்க voice recording Gemini-க்கு அனுப்பப்படும். ஒரு தடவை 2 நிமிஷம் வரை பேசலாம்.
-- API key உங்க browser-ல மட்டும் store ஆகும். Code-ல எழுதி GitHub-ல push பண்ணாதீங்க.
+## ⚙️ How it works
+```mermaid
+flowchart LR
+  A[🎙️ You speak] --> B[✨ Gemini understands] --> C[⌨️ Pesu types] --> D[✅ You press Send]
+  style A fill:#ff4d8d,color:#fff
+  style B fill:#7c5cff,color:#fff
+  style C fill:#2563eb,color:#fff
+  style D fill:#16a34a,color:#fff
+```
+
+## ✨ Features
+- 🗣️ Speak in Tamil, English or Tanglish
+- 🌍 Output in English, Tanglish or தமிழ்
+- 🎭 Casual or Formal tone
+- 📝 Add your own names and words
+- ↩️ Undo the last insert
+
+## 🌐 Where can you use it?
+| Type | Apps |
+|---|---|
+| 📱 Social | LinkedIn, X, Facebook, Instagram, Reddit |
+| ✍️ Blogs | Medium, Dev.to, Hashnode, WordPress |
+| 💬 Chat | WhatsApp Web, Telegram Web, Discord, Slack |
+| 📧 Mail | Gmail, Outlook web |
+| 💼 Career | Internshala, Naukri, Unstop |
+| 📚 Work & study | GitHub, Google Forms, Notion, Trello |
+
+> These are target apps. Not all of them have been tested yet.
+
+## 📖 User Guide
+1. Click **Code > Download ZIP** and extract it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder with `manifest.json`.
+4. Pin **Pesu** from the 🧩 puzzle icon.
+5. Get your own API key from [Google AI Studio](https://aistudio.google.com).
+6. Click Pesu, paste the key and press **Save**.
+7. Click inside a text box, then click the 🎙️ mic. The first time, press **Allow** and click the mic again.
+8. Speak (up to 2 minutes), click the mic to stop, check the text and send it.
+
+## ⚠️ Limitations
+- Does not work in desktop apps, mobile Chrome, `chrome://` pages or the address bar
+- May not work in the Google Docs editor
+- Recognition can make mistakes
+
+## 🔒 Privacy
+Your voice and text are sent to Google Gemini. On the free tier, Google may use this data to improve its products.
+Do not speak passwords, OTPs or personal details. Your API key is stored only in your browser.
+
+## 👩‍💻 Author
+**Selva Meenakshi Kannan**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/selva-meenakshi-k-311582362)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/SELVA-MEENAKSHI-K)
