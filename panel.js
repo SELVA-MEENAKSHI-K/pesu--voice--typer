@@ -1,10 +1,16 @@
 const $ = id => document.getElementById(id);
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
-let cfg = { key: '', model: DEFAULT_MODEL, out: 'English', words: '', tone: 'Casual' };
+let cfg = { key: '', model: DEFAULT_MODEL, out: 'English', words: '', mode: 'message', tone: 'Casual' };
 let rec = null, starting = false, busy = false, lastTab = null;
 
 const status = t => { $('status').textContent = t; };
-const paintOut = () => document.querySelectorAll('#out button').forEach(b => b.classList.toggle('on', b.dataset.v === cfg.out));
+const paintOut = () => {
+  for (const [group, value] of [['out', cfg.out], ['mode', cfg.mode]])
+    document.querySelectorAll(`#${group} button`).forEach(b => b.classList.toggle('on', b.dataset.v === value));
+  const prompting = cfg.mode === 'prompt'; // prompts are always written in English
+  $('out').hidden = prompting; $('tone').parentElement.hidden = prompting;
+  $('go').textContent = prompting ? 'Prompt உருவாக்கு' : 'Type பண்ணு';
+};
 const store = patch => { Object.assign(cfg, patch); return chrome.storage.local.set(patch); };
 
 chrome.storage.local.get(cfg).then(saved => {
@@ -19,6 +25,7 @@ $('save').onclick = async () => {
   await store({ key: $('key').value.trim(), model: $('model').value.trim() || DEFAULT_MODEL, words: $('words').value.trim() });
   $('settings').hidden = true; status('Saved');
 };
+$('mode').onclick = e => { if (e.target.dataset.v) { store({ mode: e.target.dataset.v }); paintOut(); $('options').replaceChildren(); } };
 $('out').onclick = e => { if (e.target.dataset.v) { store({ out: e.target.dataset.v }); paintOut(); } };
 $('tone').onchange = e => store({ tone: e.target.value });
 
@@ -69,8 +76,15 @@ $('mic').onclick = async () => {
   finally { starting = false; }
 };
 
+const PROMPT_SYSTEM = () => `You help a student, often from a Tamil-medium background, ask an AI assistant for help in clear English.
+The input (audio or text) is Tamil, English or Tanglish describing what they want. Do not answer the request; write prompts that ask for it.
+Never invent facts about the student; where a needed detail is missing, put a [placeholder].
+Names and words they often use: ${cfg.words || 'none'}.
+If the audio is silent or unintelligible, return empty values.
+Return JSON: {"heard": "words spoken", "options": [{"label": "Simple" | "Detailed" | "Step by step", "tamil": "one short Tamil line saying what this prompt asks for", "text": "the English prompt"}]} with exactly those three options.`;
+
 async function transform(said, audio) {
-  const system = `You turn dictated speech into the message the speaker wants typed into a chat or text box.
+  const system = cfg.mode === 'prompt' ? PROMPT_SYSTEM() : `You turn dictated speech into the message the speaker wants typed into a chat or text box.
 The speaker uses Tamil, English, or both mixed in one sentence (Tanglish), with an Indian / Tamil Nadu accent. Input is either audio or text.
 Listen carefully and do not guess words that were not said. If the audio is silent or unintelligible, return empty strings.
 Names and words the speaker often uses (spell them like this when you hear them): ${cfg.words || 'none'}.
@@ -92,7 +106,7 @@ Return JSON: {"heard": "exact words spoken, in the script natural to each word",
   if (!res.ok) throw new Error(data.error?.message || res.status);
   const raw = data.candidates?.[0]?.content?.parts?.filter(p => !p.thought).map(p => p.text || '').join('');
   const out = JSON.parse(raw || '{}');
-  if (!out.text) throw new Error('சரியா கேக்கலை, மறுபடி பேசுங்க');
+  if (!out.text && !out.options?.length) throw new Error('சரியா கேக்கலை, மறுபடி பேசுங்க');
   return out;
 }
 
@@ -101,21 +115,46 @@ async function inPage(func, args = [], tabId) {
   return frames[0]?.result || { ok: false };
 }
 
+const activeTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0].id;
+
+async function typeInto(tabId, text) {
+  const r = await inPage(pesuInsert, [text], tabId).catch(() => ({ ok: false }));
+  if (r.ok) { lastTab = tabId; $('undo').disabled = false; status('Type ஆயிடுச்சு ✓'); }
+  else status('Box கிடைக்கலை. Chat box-ல click பண்ணிட்டு மறுபடி try பண்ணுங்க');
+  return r.ok;
+}
+
+function showOptions(options) {
+  $('options').replaceChildren(...options.map(o => {
+    const card = document.createElement('button');
+    card.className = 'option';
+    for (const [tag, value] of [['b', o.label], ['small', o.tamil], ['span', o.text]]) {
+      const el = document.createElement(tag); el.textContent = value || ''; card.append(el);
+    }
+    card.onclick = async () => typeInto(await activeTab(), o.text);
+    return card;
+  }));
+}
+
 async function run(audio) {
   const said = $('heard').value.trim();
   if ((!audio && !said) || busy) return;
   if (!cfg.key) { $('settings').hidden = false; return status('முதல்ல API key போடுங்க'); }
   busy = true; $('go').disabled = true; document.body.classList.add('busy'); status('புரிஞ்சுக்கறேன்…');
+  $('options').replaceChildren();
   try {
+    const mode = cfg.mode;
     // remember the tab now, so switching tabs mid-request cannot send text to the wrong chat
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    const { heard, text } = await transform(said, audio);
+    const tab = await activeTab();
+    const { heard, text, options } = await transform(said, audio);
     if (audio) $('heard').value = heard || '';
-    const [current] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (current.id !== tab.id) throw new Error('Tab மாறிடுச்சு, மறுபடி "Type பண்ணு" அழுத்துங்க');
-    const r = await inPage(pesuInsert, [text], tab.id).catch(() => ({ ok: false }));
-    if (r.ok) { lastTab = tab.id; $('undo').disabled = false; status('Type ஆயிடுச்சு ✓'); }
-    else { $('heard').value = text; status('Box கிடைக்கலை. Chat box-ல click பண்ணுங்க, இல்ல கீழ உள்ள text-ஐ copy பண்ணுங்க'); }
+    if (mode === 'prompt') {
+      if (!options?.length) throw new Error('Prompt வரலை, மறுபடி try பண்ணுங்க');
+      showOptions(options); status('ஒரு prompt-ஐ click பண்ணுங்க');
+    } else {
+      if (await activeTab() !== tab) throw new Error('Tab மாறிடுச்சு, மறுபடி "Type பண்ணு" அழுத்துங்க');
+      if (!await typeInto(tab, text)) $('heard').value = text;
+    }
   } catch (e) { status(e.message); }
   busy = false; $('go').disabled = false; document.body.classList.remove('busy');
 }

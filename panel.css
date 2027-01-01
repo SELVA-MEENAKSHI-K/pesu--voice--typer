@@ -33,3 +33,9 @@ textarea{resize:vertical;margin:0 0 10px}
 .row{margin-bottom:10px}
 .solid{flex:1;background:var(--text);color:var(--bg);font-weight:700}
 .hint{text-align:center;font-size:12px;color:var(--mute)}
+#mode{margin-bottom:8px}
+.option{display:block;width:100%;text-align:left;margin-bottom:8px;border-left:4px solid var(--a)}
+.option:nth-child(2){border-color:var(--b)}.option:nth-child(3){border-color:#ffd84d}
+.option b,.option small,.option span{display:block}
+.option small{color:var(--mute);margin:2px 0 6px}
+.option span{white-space:pre-wrap}
