@@ -1,7 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Pesu - Voice Typer",
-  "version": "1.2.0",
+  "version": "1.4.0",
+  "commands": {
+    "toggle-mic": { "suggested_key": { "default": "Alt+Shift+M" }, "description": "Start or stop the mic (panel must be open)" },
+    "toggle-panel": { "suggested_key": { "default": "Alt+Shift+K" }, "description": "Open or close the Pesu panel" }
+  },
   "description": "பேசுங்க, translate ஆகி current tab-ல type ஆகும்.",
   "permissions": ["sidePanel", "scripting", "storage", "tabs"],
   "host_permissions": ["<all_urls>"],

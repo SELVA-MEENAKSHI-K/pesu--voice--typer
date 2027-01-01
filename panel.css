@@ -39,3 +39,33 @@ textarea{resize:vertical;margin:0 0 10px}
 .option b,.option small,.option span{display:block}
 .option small{color:var(--mute);margin:2px 0 6px}
 .option span{white-space:pre-wrap}
+#past{margin-bottom:10px}
+summary{cursor:pointer;padding:8px 0;font-weight:700}
+#history{max-height:240px;overflow:auto}
+#history .option{white-space:pre-wrap}
+
+/* animated background and voice visuals */
+body{min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+html{background:var(--bg)}body{background:transparent}
+.bg b{position:absolute;width:260px;height:260px;border-radius:50%;filter:blur(60px);opacity:.38;animation:drift 12s ease-in-out infinite alternate}
+.bg b:nth-child(1){background:var(--a);top:-70px;left:-90px}
+.bg b:nth-child(2){background:var(--b);top:32%;right:-130px;animation-delay:-4s}
+.bg b:nth-child(3){background:#00c2d1;bottom:-90px;left:-40px;animation-delay:-8s}
+@keyframes drift{to{transform:translate(60px,50px) scale(1.25)}}
+.push{margin-left:auto;margin-right:8px}
+.stage{position:relative}
+#mic{z-index:1}
+.float span{position:absolute;display:grid;place-items:center;width:42px;height:42px;border-radius:50% 50% 50% 8px;background:#ffffff1a;border:1px solid #ffffff33;font-size:20px;font-weight:700;animation:bob 3.4s ease-in-out infinite alternate}
+.float span:nth-child(1){top:12px;left:18%}
+.float span:nth-child(2){top:18px;right:16%;animation-delay:-1s;color:#ffd84d}
+.float span:nth-child(3){bottom:10px;left:22%;animation-delay:-2s;color:#6ff0ff}
+.float span:nth-child(4){bottom:6px;right:21%;animation-delay:-2.8s}
+@keyframes bob{to{transform:translateY(-12px) rotate(8deg)}}
+.eq{position:absolute;left:4px;display:flex;gap:4px;align-items:center;height:80px}
+.eq.right{left:auto;right:4px}
+.eq i{width:5px;height:16px;border-radius:9px;background:linear-gradient(var(--a),var(--b));animation:idle 1.2s ease-in-out infinite alternate}
+.eq i:nth-child(2),.eq i:nth-child(4){height:26px;animation-delay:-.4s}
+.eq i:nth-child(3){height:36px;animation-delay:-.8s}
+@keyframes idle{to{transform:scaleY(.45)}}
+.listening .eq i{animation:none;transform:scaleY(calc(.5 + var(--level,0) * 1.8));transition:transform .08s}
