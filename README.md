@@ -22,13 +22,28 @@ flowchart LR
   style C fill:#2563eb,color:#fff
   style D fill:#16a34a,color:#fff
 ```
-
 ## ✨ Features
 - 🗣️ Speak in Tamil, English or Tanglish
 - 🌍 Output in English, Tanglish or தமிழ்
 - 🎭 Casual or Formal tone
 - 📝 Add your own names and words
+- ✨ **Prompt mode:** speak your need, get 3 English prompts with a Tamil explanation for each
+- 🕘 **History:** reuse your last 20 texts
+- ⌨️ **Keyboard shortcuts**
 - ↩️ Undo the last insert
+
+## 🎓 Prompt mode for students
+Finding the right English words to ask an AI can be hard.
+Explain what you need in Tamil, pick one of the three prompts (Simple, Detailed or Step by step), and Pesu types it into the chat.
+
+## ⌨️ Shortcuts
+| Keys | Action |
+|---|---|
+| `Alt + Shift + P` | Open the Pesu panel |
+| `Alt + Shift + M` | Start or stop the mic (panel must be open) |
+
+Change them at `chrome://extensions/shortcuts`.
+
 
 ## 🌐 Where can you use it?
 | Type | Apps |
